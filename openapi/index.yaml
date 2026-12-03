@@ -213,16 +213,6 @@ paths:
     $ref: paths/server/health/index.yaml
   "/settings":
     $ref: paths/settings/index.yaml
-  "/shares":
-    $ref: paths/shares/index.yaml
-  "/shares‎":
-    $ref: paths/shares/singular/index.yaml
-  "/shares/{id}":
-    $ref: paths/shares/_id/index.yaml
-  "/shares/auth":
-    $ref: paths/shares/auth/index.yaml
-  "/shares/info/{id}":
-    $ref: paths/shares/info/_id/index.yaml
   "/translations":
     $ref: paths/translations/index.yaml
   "/translations‎":
@@ -374,9 +364,6 @@ tags:
     x-schemas:
       - Schema
       - Diff
-  - name: Shares
-    description: Shares are a way to publicly share an otherwise private item.
-    x-collection: directus_shares
   - name: Settings
     description: Settings are key-value pairs that are stored in the database, and control different aspects of the project. Only administrators have access to manage Settings.
     x-collection: directus_settings
