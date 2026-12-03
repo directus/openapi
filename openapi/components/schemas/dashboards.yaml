@@ -40,4 +40,4 @@ properties:
     type: string
     oneOf:
       - $ref: panels.yaml
-x-collection: directus_shares
+x-collection: directus_dashboards
