@@ -47,7 +47,9 @@ responses:
       application/json:
         schema:
           type: object
-          $ref: ../../../components/schemas/diff.yaml
+          properties:
+            data:
+              $ref: ../../../components/schemas/diff.yaml
   '204':
     description: No schema difference.
   '403':

@@ -38,7 +38,9 @@ responses:
       application/json:
         schema:
           type: object
-          $ref: ../../../components/schemas/schema.yaml
+          properties:
+            data:
+              $ref: ../../../components/schemas/schema.yaml
       text/yaml:
         schema:
           type: string
