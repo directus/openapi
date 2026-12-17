@@ -305,12 +305,4 @@ properties:
     description: Collection used to store MCP prompt definitions.
     nullable: true
     type: string
-  mcp_system_prompt_enabled:
-    description: Whether the custom MCP system prompt is enabled.
-    nullable: true
-    type: boolean
-  mcp_system_prompt:
-    description: Custom system prompt injected into MCP sessions.
-    nullable: true
-    type: string
 x-collection: directus_settings
