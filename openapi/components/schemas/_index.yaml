@@ -29,7 +29,7 @@ JsonRpcRequest:
 JsonRpcResponse:
   $ref: jsonrpc-response.yaml
 Metadata:
-  $ref: metadata.yaml
+  $ref: Metadata.yaml
 Notifications:
   $ref: notifications.yaml
 Operations:
