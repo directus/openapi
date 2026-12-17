@@ -10,10 +10,35 @@ responses:
       application/json:
         schema:
           type: object
+          required:
+            - data
+          example:
+            data:
+              id: 8cbb43fe-4cdf-4991-8352-c461779cec02
+              username: directus
+              verified: true
+              github_username: directus
+              github_avatar_url: https://avatars.githubusercontent.com/u/17008949
+              github_name: Directus
+              github_company: Directus
+              github_blog: https://directus.io
+              github_location: New York, NY
+              github_bio: Flexible backend for all your projects.
           properties:
             data:
               type: object
               description: Publisher account details.
+              required:
+                - id
+                - username
+                - verified
+                - github_username
+                - github_avatar_url
+                - github_name
+                - github_company
+                - github_blog
+                - github_location
+                - github_bio
               properties:
                 id:
                   type: string
@@ -58,10 +83,12 @@ responses:
   '403':
     $ref: ../../../../../components/responses.yaml#/ForbiddenError
   '404':
-    $ref: ../../../../../components/responses.yaml#/NotFoundError
+    description: Route not found (for example, when `id` is not a valid UUID).
   '503':
-    description: Marketplace registry is unavailable.
-security: []
+    description: Marketplace registry is unavailable or the publisher account could not be found.
+security:
+  - Auth: []
+  - KeyAuth: []
 tags:
 - Extensions
 x-codeSamples:
