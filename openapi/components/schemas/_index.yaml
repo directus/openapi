@@ -54,8 +54,6 @@ Schema:
   $ref: schema.yaml
 Settings:
   $ref: settings.yaml
-Shares:
-  $ref: shares.yaml
 Translations:
   $ref: translations.yaml
 Users:

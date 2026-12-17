@@ -31,9 +31,6 @@ responses:
                 delete:
                   access: "none | partial | full"
                   full_access: boolean
-                share:
-                  access: "none | partial | full"
-                  full_access: boolean
   '401':
     $ref: ../../../components/responses.yaml#/UnauthorizedError
   '404':

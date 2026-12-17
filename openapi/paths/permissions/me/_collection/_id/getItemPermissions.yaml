@@ -21,8 +21,6 @@ responses:
                 access: boolean
               delete:
                 access: boolean
-              share:
-                access: boolean
           singleton:
             value:
               update:
@@ -30,8 +28,6 @@ responses:
                 presets: permission_presets
                 fields: permission_fields
               delete:
-                access: boolean
-              share:
                 access: boolean
   '401':
     $ref: ../../../../../components/responses.yaml#/UnauthorizedError
