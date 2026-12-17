@@ -47,7 +47,9 @@ responses:
       application/json:
         schema:
           type: object
-          $ref: ../../../components/schemas/diff.yaml
+          properties:
+            data:
+              $ref: ../../../components/schemas/diff.yaml
   '204':
     description: No schema difference.
   '403':
@@ -59,8 +61,6 @@ x-codeSamples:
 - label: Directus SDK
   lang: JavaScript
   source: |
-    ::: details **Toggle Open to See Request**
-
     import { createDirectus, rest, schemaDiff } from '@directus/sdk';
 
     const client = createDirectus('directus_project_url').with(rest());
@@ -123,8 +123,6 @@ x-codeSamples:
     );
 
     console.dir(result, { depth: null });
-
-    :::
 - label: GraphQL
   lang: GraphQL
   source: |
