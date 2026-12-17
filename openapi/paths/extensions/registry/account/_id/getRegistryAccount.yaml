@@ -1,0 +1,106 @@
+summary: Get Registry Publisher Account
+description: Fetch a publisher account from the Directus extension marketplace registry. Admin only.
+operationId: getRegistryAccount
+parameters:
+- $ref: ../../../../../components/parameters.yaml#/UUId
+responses:
+  '200':
+    description: Successful request
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - data
+          example:
+            data:
+              id: 8cbb43fe-4cdf-4991-8352-c461779cec02
+              username: directus
+              verified: true
+              github_username: directus
+              github_avatar_url: https://avatars.githubusercontent.com/u/17008949
+              github_name: Directus
+              github_company: Directus
+              github_blog: https://directus.io
+              github_location: New York, NY
+              github_bio: Flexible backend for all your projects.
+          properties:
+            data:
+              type: object
+              description: Publisher account details.
+              required:
+                - id
+                - username
+                - verified
+                - github_username
+                - github_avatar_url
+                - github_name
+                - github_company
+                - github_blog
+                - github_location
+                - github_bio
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  description: Unique identifier for the publisher account.
+                username:
+                  type: string
+                  description: Publisher username.
+                verified:
+                  type: boolean
+                  description: Whether the publisher is verified.
+                github_username:
+                  type: string
+                  nullable: true
+                  description: Publisher GitHub username.
+                github_avatar_url:
+                  type: string
+                  nullable: true
+                  description: Publisher GitHub avatar URL.
+                github_name:
+                  type: string
+                  nullable: true
+                  description: Publisher GitHub display name.
+                github_company:
+                  type: string
+                  nullable: true
+                  description: Publisher GitHub company.
+                github_blog:
+                  type: string
+                  nullable: true
+                  description: Publisher GitHub website URL.
+                github_location:
+                  type: string
+                  nullable: true
+                  description: Publisher GitHub location.
+                github_bio:
+                  type: string
+                  nullable: true
+                  description: Publisher GitHub bio.
+  '401':
+    $ref: ../../../../../components/responses.yaml#/UnauthorizedError
+  '403':
+    $ref: ../../../../../components/responses.yaml#/ForbiddenError
+  '404':
+    description: Route not found (for example, when `id` is not a valid UUID).
+  '503':
+    description: Marketplace registry is unavailable or the publisher account could not be found.
+security:
+  - Auth: []
+  - KeyAuth: []
+tags:
+- Extensions
+x-codeSamples:
+  - label: Directus SDK
+    lang: JavaScript
+    source: |
+      import { createDirectus, rest, readRegistryAccount } from '@directus/sdk';
+
+      const client = createDirectus('directus_project_url').with(rest());
+
+      const result = await client.request(readRegistryAccount('publisher_id'));
+  - label: GraphQL
+    lang: GraphQL
+    source: |
+      // Not supported in GraphQL

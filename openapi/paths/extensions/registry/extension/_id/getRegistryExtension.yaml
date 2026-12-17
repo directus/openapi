@@ -1,0 +1,295 @@
+summary: Get Registry Extension
+description: Read a single extension from the Directus extension marketplace registry. Admin only.
+operationId: getRegistryExtension
+parameters:
+- $ref: ../../../../../components/parameters.yaml#/UUId
+responses:
+  '200':
+    description: Successful request
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - data
+          example:
+            data:
+              id: 8cbb43fe-4cdf-4991-8352-c461779cec02
+              name: directus-extension-example
+              description: Example marketplace extension.
+              total_downloads: 1250
+              downloads:
+                - date: '2026-01-01'
+                  count: 42
+              verified: true
+              readme: '# Example Extension'
+              type: interface
+              license: MIT
+              versions:
+                - id: 4b2a9d1e-7c5f-4a8e-9b3d-2f1e0a6c8d94
+                  version: 1.2.3
+                  verified: true
+                  type: interface
+                  host_version: ^11.0.0
+                  publish_date: '2026-01-01T00:00:00.000Z'
+                  unpacked_size: 48210
+                  file_count: 12
+                  url_bugs: https://github.com/example/extension/issues
+                  url_homepage: https://github.com/example/extension
+                  url_repository: https://github.com/example/extension
+                  license: MIT
+                  publisher:
+                    id: 1a2b3c4d-5e6f-4789-abcd-0123456789ef
+                    username: directus
+                    verified: true
+                    github_name: Directus
+                    github_avatar_url: https://avatars.githubusercontent.com/u/17008949
+                  bundled: []
+                  maintainers:
+                    - accounts_id:
+                        id: 1a2b3c4d-5e6f-4789-abcd-0123456789ef
+                        username: directus
+                        verified: true
+                        github_name: Directus
+                        github_avatar_url: https://avatars.githubusercontent.com/u/17008949
+          properties:
+            data:
+              type: object
+              description: Registry extension details.
+              required:
+                - id
+                - name
+                - description
+                - total_downloads
+                - downloads
+                - verified
+                - readme
+                - type
+                - license
+                - versions
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  description: Unique identifier for the registry extension.
+                name:
+                  type: string
+                  description: Extension name.
+                description:
+                  type: string
+                  nullable: true
+                  description: Extension description.
+                total_downloads:
+                  type: integer
+                  description: Total number of downloads.
+                downloads:
+                  type: array
+                  nullable: true
+                  description: Download counts by date.
+                  items:
+                    type: object
+                    required:
+                      - date
+                      - count
+                    properties:
+                      date:
+                        type: string
+                        description: Date of the download count.
+                      count:
+                        type: integer
+                        description: Number of downloads on that date.
+                verified:
+                  type: boolean
+                  description: Whether the extension is verified.
+                readme:
+                  type: string
+                  nullable: true
+                  description: Extension README markdown.
+                type:
+                  type: string
+                  enum:
+                    - interface
+                    - display
+                    - layout
+                    - module
+                    - panel
+                    - theme
+                    - richtext
+                    - hook
+                    - endpoint
+                    - operation
+                    - bundle
+                  description: Extension type.
+                license:
+                  type: string
+                  nullable: true
+                  description: Extension license.
+                versions:
+                  type: array
+                  description: Published versions of the extension.
+                  items:
+                    type: object
+                    required:
+                      - id
+                      - version
+                      - verified
+                      - type
+                      - host_version
+                      - publish_date
+                      - unpacked_size
+                      - file_count
+                      - url_bugs
+                      - url_homepage
+                      - url_repository
+                      - license
+                      - publisher
+                      - bundled
+                      - maintainers
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        description: Unique identifier for the extension version.
+                      version:
+                        type: string
+                        description: Semantic version string.
+                      verified:
+                        type: boolean
+                        description: Whether this version is verified.
+                      type:
+                        type: string
+                        enum:
+                          - interface
+                          - display
+                          - layout
+                          - module
+                          - panel
+                          - theme
+                          - richtext
+                          - hook
+                          - endpoint
+                          - operation
+                          - bundle
+                        description: Extension type for this version.
+                      host_version:
+                        type: string
+                        description: Supported Directus version range (semver).
+                      publish_date:
+                        type: string
+                        format: date-time
+                        description: Version publish timestamp.
+                      unpacked_size:
+                        type: integer
+                        description: Unpacked package size in bytes.
+                      file_count:
+                        type: integer
+                        description: Number of files in the package.
+                      url_bugs:
+                        type: string
+                        nullable: true
+                        description: Issue tracker URL.
+                      url_homepage:
+                        type: string
+                        nullable: true
+                        description: Extension homepage URL.
+                      url_repository:
+                        type: string
+                        nullable: true
+                        description: Source repository URL.
+                      license:
+                        type: string
+                        nullable: true
+                        description: License for this version.
+                      publisher:
+                        type: object
+                        description: Publisher account details.
+                        required:
+                          - id
+                          - username
+                          - verified
+                          - github_name
+                          - github_avatar_url
+                        properties:
+                          id:
+                            type: string
+                            format: uuid
+                          username:
+                            type: string
+                          verified:
+                            type: boolean
+                          github_name:
+                            type: string
+                            nullable: true
+                          github_avatar_url:
+                            type: string
+                            nullable: true
+                      bundled:
+                        type: array
+                        description: Nested extensions included in a bundle.
+                        items:
+                          type: object
+                          required:
+                            - name
+                            - type
+                          properties:
+                            name:
+                              type: string
+                            type:
+                              type: string
+                      maintainers:
+                        type: array
+                        nullable: true
+                        description: Maintainer accounts for this version.
+                        items:
+                          type: object
+                          required:
+                            - accounts_id
+                          properties:
+                            accounts_id:
+                              type: object
+                              required:
+                                - id
+                                - username
+                                - verified
+                                - github_name
+                                - github_avatar_url
+                              properties:
+                                id:
+                                  type: string
+                                  format: uuid
+                                username:
+                                  type: string
+                                verified:
+                                  type: boolean
+                                github_name:
+                                  type: string
+                                  nullable: true
+                                github_avatar_url:
+                                  type: string
+                                  nullable: true
+  '401':
+    $ref: ../../../../../components/responses.yaml#/UnauthorizedError
+  '403':
+    $ref: ../../../../../components/responses.yaml#/ForbiddenError
+  '404':
+    description: Route not found (for example, when `id` is not a valid UUID).
+  '503':
+    description: Marketplace registry is unavailable or the extension could not be found.
+security:
+  - Auth: []
+  - KeyAuth: []
+tags:
+- Extensions
+x-codeSamples:
+  - label: Directus SDK
+    lang: JavaScript
+    source: |
+      import { createDirectus, rest, readRegistryExtension } from '@directus/sdk';
+
+      const client = createDirectus('directus_project_url').with(rest());
+
+      const result = await client.request(readRegistryExtension('extension_id'));
+  - label: GraphQL
+    lang: GraphQL
+    source: |
+      // Not supported in GraphQL
