@@ -17,9 +17,10 @@ requestBody:
             format: uuid
             example: 8cbb43fe-4cdf-4991-8352-c461779cec02
           version:
-            description: Version string to install (e.g. `1.2.3`).
+            description: Registry extension version UUID to install.
             type: string
-            example: 1.2.3
+            format: uuid
+            example: 4b2a9d1e-7c5f-4a8e-9b3d-2f1e0a6c8d94
 responses:
   '200':
     description: Extension installed successfully.
@@ -36,7 +37,7 @@ x-codeSamples:
 
     const client = createDirectus('directus_project_url').with(rest());
 
-    await client.request(installRegistryExtension('extension_id', '1.2.3'));
+    await client.request(installRegistryExtension('extension_id', 'version_id'));
 - label: GraphQL
   lang: GraphQL
   source: |
